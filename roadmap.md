@@ -1,4 +1,5 @@
 # Game expansion
+- [ ] Fill missing London operator photos and add matching real London fleet photographs; verify images load.
 - [ ] Restore company page and verify saved operations.
 - [ ] Add journey/turnaround/recovery-based fleet requirements and explicit route-driver assignment with saved-day enforcement.
 - [ ] Add saved bus/train breakdowns, paid repairs and rail replacement services; test and verify.
