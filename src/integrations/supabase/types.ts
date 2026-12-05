@@ -34,6 +34,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           condition?: number
@@ -105,6 +106,7 @@ export type Database = {
           transport_mode: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           capital_boost_applied?: boolean
@@ -142,17 +144,18 @@ export type Database = {
           company_id: string
           costs: number
           day: number
-          details: Json
+          details: NonNullable<Json>
           id: string
           profit: number
           revenue: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           costs: number
           day: number
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           profit: number
           revenue: number
@@ -162,7 +165,7 @@ export type Database = {
           company_id?: string
           costs?: number
           day?: number
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           profit?: number
           revenue?: number
@@ -188,6 +191,7 @@ export type Database = {
           town: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number
           company_id: string
@@ -233,6 +237,7 @@ export type Database = {
           user_id: string
           wage: number
         }
+        ComputedFields: never
         Insert: {
           applicant_id?: string | null
           company_id: string
@@ -295,6 +300,7 @@ export type Database = {
           user_id: string
           wage: number
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           depot: string
@@ -348,6 +354,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           advert_id: string
           applied_day: number
@@ -411,6 +418,7 @@ export type Database = {
           route_number: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
           company_id: string
@@ -443,19 +451,20 @@ export type Database = {
         Row: {
           company_id: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           revision?: number
-          state: Json
+          state: NonNullable<Json>
           user_id: string
         }
         Update: {
           company_id?: string
           revision?: number
-          state?: Json
+          state?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -475,6 +484,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_status: number
           message: string
@@ -510,6 +520,7 @@ export type Database = {
           user_id: string
           via: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           contract_end_day?: number | null
@@ -570,6 +581,7 @@ export type Database = {
           tender_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bid: number
           company_id: string
@@ -612,7 +624,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      boost_existing_network_capital: { Args: never; Returns: number }
+      boost_existing_network_capital: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       hire_all_qualified: { Args: { p_company: string }; Returns: number }
       publish_job_advert: {
         Args: {
